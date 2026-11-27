@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>کوردکلاود: سەکۆیەکی یەکگرتووی کلاود کۆمپیوتینگ بۆ خزمەتگوزارییەکانی میوانداریکردنی سێرڤەر و تۆمارکردنی دۆمەین</title>
+  <meta name="description" content="KurdCloud: An Integrated Cloud Computing Platform for Server Hosting Services and Domain Name Registration" />
+
+  <!-- Google Fonts: Vazirmatn (Kurdish/Arabic) & Plus Jakarta Sans + Inter (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- ===================== STICKY NAVIGATION BAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="KurdCloud Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="kcLogoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="55%" stop-color="#06b6d4" />
+                <stop offset="100%" stop-color="#8b5cf6" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#kcLogoGrad)" fill-opacity="0.16" stroke="url(#kcLogoGrad)" stroke-width="1.5" />
+            <path d="M11.5 23.5H24.2C26.5 23.5 28.2 21.8 28.2 19.6C28.2 17.6 26.8 16 24.9 15.7C24.3 12.6 21.6 10.5 18.4 10.5C14.9 10.5 12.1 13.1 11.8 16.5C9.6 16.8 8 18.6 8 20.8C8 22.3 9.2 23.5 11.5 23.5Z" stroke="url(#kcLogoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="15" cy="18" r="1.4" fill="#06b6d4" />
+            <circle cx="21" cy="18" r="1.4" fill="#8b5cf6" />
+            <path d="M16.4 18H19.6" stroke="#3b82f6" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">کوردکلاود</span>
+          <span class="brand-sub" data-i18n="brand.sub">KurdCloud</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link" data-i18n="nav.home">سەرەکی</a>
+        <a href="#domains" class="nav-link" data-i18n="nav.domains">دۆمەینەکان</a>
+        <a href="#pricing" class="nav-link" data-i18n="nav.hosting">پاکێجەکانی هۆستینگ</a>
+        <a href="#calculator" class="nav-link" data-i18n="nav.calculator">ژمێرەری سێرڤەر</a>
+        <a href="#features" class="nav-link" data-i18n="nav.features">تایبەتمەندییەکان</a>
+        <a href="#faq" class="nav-link" data-i18n="nav.faq">پرسیارە باوەکان</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle Light/Dark Mode" title="Toggle Theme">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+
+        <!-- Language Switcher -->
+        <button type="button" class="lang-btn" id="langToggle" aria-label="Switch Language">
+          <i data-lucide="globe"></i>
+          <span id="langLabel">EN</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button type="button" class="cart-btn" id="cartToggle" aria-label="Open Shopping Cart">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO & DOMAIN SEARCH ===================== -->
+    <section class="hero section" id="home">
+      <div class="container hero-container">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.badge">ژێرخانی کلاودی نەوەی نوێ • 99.99% Uptime SLA</span>
+        </div>
+
+        <h1 class="hero-title" data-i18n="hero.title">
+          هێزی هەورەکان بخەرە خزمەت پڕۆژەکانت لەگەڵ <span class="gradient-text">کوردکلاود</span>
+        </h1>
+
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          کوردکلاود: سەکۆیەکی یەکگرتووی کلاود کۆمپیوتینگ بۆ خزمەتگوزارییەکانی میوانداریکردنی سێرڤەر و تۆمارکردنی دۆمەین
+        </p>
+
+        <!-- Domain Search Box -->
+        <div class="domain-search-wrapper glass-card">
+          <form class="domain-search-form" id="domainSearchForm" novalidate>
+            <div class="search-input-group">
+              <i data-lucide="search" class="search-icon"></i>
+              <input
+                type="text"
+                id="domainInput"
+                class="domain-input"
+                placeholder="ناوی دۆمەین بنووسە (بۆ نموونە: kurdistan.krd یان myproject.com)"
+                data-i18n-placeholder="hero.searchPlaceholder"
+                autocomplete="off"
+                spellcheck="false"
+                dir="ltr"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary search-submit-btn" id="domainSearchBtn">
+              <span data-i18n="hero.searchBtn">گەڕان بۆ دۆمەین</span>
+              <i data-lucide="arrow-left" class="rtl-flip-icon"></i>
+            </button>
+          </form>
+
+          <!-- Quick TLD Chips -->
+          <div class="quick-tlds">
+            <button type="button" class="tld-chip" data-tld=".krd"><span>.krd</span> <strong>$39.99</strong></button>
+            <button type="button" class="tld-chip" data-tld=".com"><span>.com</span> <strong>$12.99</strong></button>
+            <button type="button" class="tld-chip" data-tld=".iq"><span>.iq</span> <strong>$49.99</strong></button>
+            <button type="button" class="tld-chip" data-tld=".net"><span>.net</span> <strong>$14.99</strong></button>
+            <button type="button" class="tld-chip" data-tld=".io"><span>.io</span> <strong>$34.99</strong></button>
+            <button type="button" class="tld-chip" data-tld=".org"><span>.org</span> <strong>$13.99</strong></button>
+          </div>
+
+          <!-- Domain Search Loading & Results -->
+          <div id="domainLoading" class="domain-loading hidden" aria-live="polite">
+            <div class="spinner"></div>
+            <span data-i18n="hero.searching">پشکنینی بەردەستبوونی دۆمەین لە سێرڤەرەکانی DNS...</span>
+          </div>
+
+          <div id="domainResults" class="domain-results hidden" aria-live="polite"></div>
+        </div>
+
+        <!-- Hero Stats -->
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-value">99.99%</div>
+            <div class="stat-label" data-i18n="hero.statUptime">بەردەستبوونی گەرەنتیکراو</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-value">&lt; 15ms</div>
+            <div class="stat-label" data-i18n="hero.statLatency">خێرایی وەڵامدانەوەی ناوخۆیی</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-value">NVMe Gen4</div>
+            <div class="stat-label" data-i18n="hero.statStorage">هارددیسکی خێرای سێرڤەر</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label" data-i18n="hero.statSupport">پشتگیری تەکنیکی کوردی</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CLOUD HOSTING PLANS ===================== -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="pricing.tag">پاکێجەکانی میوانداریکردن</span>
+          <h2 class="section-title" data-i18n="pricing.title">پاکێجە گونجاوەکانی کلاود هۆستینگ</h2>
+          <p class="section-desc" data-i18n="pricing.desc">
+            سێرڤەرەکانمان بە تەکنەلۆژیای NVMe و گەشەکردنی خۆکار کاردەکەن بۆ خێراترین ئەزموون.
+          </p>
+
+          <!-- Monthly / Yearly Billing Toggle -->
+          <div class="billing-toggle-wrap">
+            <span class="billing-label active" id="labelMonthly" data-i18n="pricing.monthly">مانگانە</span>
+            <button type="button" class="billing-switch" id="billingToggle" role="switch" aria-checked="false" aria-label="Toggle Yearly Billing">
+              <span class="billing-thumb"></span>
+            </button>
+            <span class="billing-label" id="labelYearly" data-i18n="pricing.yearly">ساڵانە</span>
+            <span class="discount-badge" data-i18n="pricing.save20">٢٠٪ داشکاندن</span>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Tier 1: Shared Cloud Hosting -->
+          <article class="pricing-card glass-card">
+            <div class="plan-header">
+              <div class="plan-icon"><i data-lucide="layers"></i></div>
+              <h3 class="plan-name" data-i18n="pricing.tier1.name">میوانداریکردنی هەوری هاوبەش</h3>
+              <p class="plan-tagline" data-i18n="pricing.tier1.tagline">گونجاوە بۆ وێبسایتی کەسی، بلۆگ و پڕۆژەی خوێندکاری</p>
+            </div>
+            <div class="plan-price">
+              <span class="currency">$</span>
+              <span class="amount" data-monthly="5.99" data-yearly="4.79">5.99</span>
+              <span class="period" data-i18n="pricing.perMonth">/ مانگ</span>
+            </div>
+            <ul class="plan-specs">
+              <li><i data-lucide="cpu"></i><span data-i18n="pricing.tier1.spec1">٢ ناوکی vCPU هاوبەش</span></li>
+              <li><i data-lucide="memory-stick"></i><span data-i18n="pricing.tier1.spec2">٤ گێگابایت RAM</span></li>
+              <li><i data-lucide="hard-drive"></i><span data-i18n="pricing.tier1.spec3">٥٠ گێگابایت NVMe SSD</span></li>
+              <li><i data-lucide="activity"></i><span data-i18n="pricing.tier1.spec4">باندویدی ٢ تێرابایت</span></li>
+              <li><i data-lucide="shield-check"></i><span data-i18n="pricing.specUptime">99.99% Uptime SLA</span></li>
+              <li><i data-lucide="lock"></i><span data-i18n="pricing.specSSL">بڕوانامەی SSLی بێبەرامبەر</span></li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full add-plan-btn" data-plan-id="shared-cloud">
+              <i data-lucide="shopping-bag"></i>
+              <span data-i18n="pricing.addToCart">زیادکردن بۆ سەبەتە</span>
+            </button>
+          </article>
+
+          <!-- Tier 2: Cloud VPS Server (Most Popular) -->
+          <article class="pricing-card glass-card featured-plan">
+            <div class="popular-badge" data-i18n="pricing.mostPopular">باوترین هەڵبژاردە</div>
+            <div class="plan-header">
+              <div class="plan-icon featured-icon"><i data-lucide="server"></i></div>
+              <h3 class="plan-name" data-i18n="pricing.tier2.name">سێرڤەری هەوری VPS</h3>
+              <p class="plan-tagline" data-i18n="pricing.tier2.tagline">سەرچاوەی تەرخانکراو بۆ ئەپڵیکەیشن و بزنسەکان</p>
+            </div>
+            <div class="plan-price">
+              <span class="currency">$</span>
+              <span class="amount" data-monthly="24.99" data-yearly="19.99">24.99</span>
+              <span class="period" data-i18n="pricing.perMonth">/ مانگ</span>
+            </div>
+            <ul class="plan-specs">
+              <li><i data-lucide="cpu"></i><span data-i18n="pricing.tier2.spec1">٦ ناوکی vCPU تەرخانکراو</span></li>
+              <li><i data-lucide="memory-stick"></i><span data-i18n="pricing.tier2.spec2">١٦ گێگابایت DDR5 RAM</span></li>
+              <li><i data-lucide="hard-drive"></i><span data-i18n="pricing.tier2.spec3">٢٠٠ گێگابایت NVMe SSD</span></li>
+              <li><i data-lucide="activity"></i><span data-i18n="pricing.tier2.spec4">باندویدی بێسنوور (10 Gbps)</span></li>
+              <li><i data-lucide="shield-check"></i><span data-i18n="pricing.specUptime">99.99% Uptime SLA</span></li>
+              <li><i data-lucide="lock"></i><span data-i18n="pricing.specSSL">بڕوانامەی SSLی بێبەرامبەر</span></li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-full add-plan-btn" data-plan-id="cloud-vps">
+              <i data-lucide="shopping-bag"></i>
+              <span data-i18n="pricing.addToCart">زیادکردن بۆ سەبەتە</span>
+            </button>
+          </article>
+
+          <!-- Tier 3: Dedicated Cloud Server -->
+          <article class="pricing-card glass-card">
+            <div class="plan-header">
+              <div class="plan-icon"><i data-lucide="cpu"></i></div>
+              <h3 class="plan-name" data-i18n="pricing.tier3.name">سێرڤەری هەوری تایبەت</h3>
+              <p class="plan-tagline" data-i18n="pricing.tier3.tagline">هێزی ڕەهای هاردوێر بۆ سیستەمە گەورەکان و AI</p>
+            </div>
+            <div class="plan-price">
+              <span class="currency">$</span>
+              <span class="amount" data-monthly="89.99" data-yearly="71.99">89.99</span>
+              <span class="period" data-i18n="pricing.perMonth">/ مانگ</span>
+            </div>
+            <ul class="plan-specs">
+              <li><i data-lucide="cpu"></i><span data-i18n="pricing.tier3.spec1">١٦ ناوکی vCPU تایبەت</span></li>
+              <li><i data-lucide="memory-stick"></i><span data-i18n="pricing.tier3.spec2">٦٤ گێگابایت ECC RAM</span></li>
+              <li><i data-lucide="hard-drive"></i><span data-i18n="pricing.tier3.spec3">١ تێرابایت NVMe RAID-10</span></li>
+              <li><i data-lucide="activity"></i><span data-i18n="pricing.tier3.spec4">باندویدی بێسنوور + IP تایبەت</span></li>
+              <li><i data-lucide="shield-check"></i><span data-i18n="pricing.specUptime">99.99% Uptime SLA</span></li>
+              <li><i data-lucide="lock"></i><span data-i18n="pricing.specSSL">بڕوانامەی SSLی بێبەرامبەر</span></li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-full add-plan-btn" data-plan-id="dedicated-cloud">
+              <i data-lucide="shopping-bag"></i>
+              <span data-i18n="pricing.addToCart">زیادکردن بۆ سەبەتە</span>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE CUSTOM CLOUD SERVER CALCULATOR ===================== -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="calc.tag">بەپێی پێویستی خۆت</span>
+          <h2 class="section-title" data-i18n="calc.title">ژمێرەری سێرڤەری کلاودی تایبەت</h2>
+          <p class="section-desc" data-i18n="calc.desc">
+            سەرچاوەکانی سێرڤەرەکەت دیاری بکە و تێچووی مانگانە و کاتژمێری ڕاستەوخۆ ببینە.
+          </p>
+        </div>
+
+        <div class="calculator-layout glass-card">
+          <!-- Sliders Column -->
+          <div class="calc-controls">
+            <!-- vCPU Slider -->
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="cpuSlider" class="slider-label">
+                  <i data-lucide="cpu"></i>
+                  <span data-i18n="calc.cpuLabel">ژمارەی ناوکەکان (vCPU)</span>
+                </label>
+                <span class="slider-value" id="cpuValue">4 Cores</span>
+              </div>
+              <input type="range" id="cpuSlider" min="1" max="32" value="4" step="1" class="range-input" />
+              <div class="slider-limits">
+                <span>1 vCPU</span>
+                <span>32 vCPU</span>
+              </div>
+            </div>
+
+            <!-- RAM Slider -->
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="ramSlider" class="slider-label">
+                  <i data-lucide="memory-stick"></i>
+                  <span data-i18n="calc.ramLabel">بیرگەی کاتی (RAM)</span>
+                </label>
+                <span class="slider-value" id="ramValue">8 GB</span>
+              </div>
+              <input type="range" id="ramSlider" min="2" max="128" value="8" step="2" class="range-input" />
+              <div class="slider-limits">
+                <span>2 GB</span>
+                <span>128 GB</span>
+              </div>
+            </div>
+
+            <!-- NVMe Storage Slider -->
+            <div class="slider-group">
+              <div class="slider-header">
+                <label for="storageSlider" class="slider-label">
+                  <i data-lucide="hard-drive"></i>
+                  <span data-i18n="calc.storageLabel">بیرگەی NVMe SSD</span>
+                </label>
+                <span class="slider-value" id="storageValue">100 GB</span>
+              </div>
+              <input type="range" id="storageSlider" min="50" max="2000" value="100" step="50" class="range-input" />
+              <div class="slider-limits">
+                <span>50 GB</span>
+                <span>2 TB (2000 GB)</span>
+              </div>
+            </div>
+
+            <!-- Data Center Region Select -->
+            <div class="calc-region-row">
+              <label for="regionSelect" class="slider-label">
+                <i data-lucide="map-pin"></i>
+                <span data-i18n="calc.regionLabel">ناوەندی داتا (Data Center)</span>
+              </label>
+              <select id="regionSelect" class="calc-select">
+                <option value="erbil" data-i18n="calc.regionErbil">هەولێر - کوردستان (Erbil Edge)</option>
+                <option value="frankfurt" data-i18n="calc.regionFrankfurt">فرانکفۆرت - ئەڵمانیا (EU-Central)</option>
+                <option value="virginia" data-i18n="calc.regionVirginia">ڤێرجینیا - ئەمریکا (US-East)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Summary Column -->
+          <div class="calc-summary">
+            <div class="summary-badge" data-i18n="calc.summaryTitle">پوختەی سێرڤەری تایبەت</div>
+            <div class="summary-specs-list">
+              <div class="summary-spec-row">
+                <span data-i18n="calc.specCpu">پرۆسێسەر</span>
+                <strong id="summaryCpu">4 vCPU</strong>
+              </div>
+              <div class="summary-spec-row">
+                <span data-i18n="calc.specRam">ڕام</span>
+                <strong id="summaryRam">8 GB DDR5</strong>
+              </div>
+              <div class="summary-spec-row">
+                <span data-i18n="calc.specStorage">بیرگەی NVMe</span>
+                <strong id="summaryStorage">100 GB</strong>
+              </div>
+              <div class="summary-spec-row">
+                <span data-i18n="calc.specNetwork">هێڵی ئینتەرنێت</span>
+                <strong>10 Gbps Unmetered</strong>
+              </div>
+            </div>
+
+            <div class="calc-price-box">
+              <div class="price-monthly">
+                <span class="price-caption" data-i18n="calc.monthlyEst">تێچووی مەزەندەکراوی مانگانە</span>
+                <div class="price-figure" id="calcMonthlyPrice">$25.00</div>
+              </div>
+              <div class="price-hourly">
+                <span class="price-caption" data-i18n="calc.hourlyEst">تێچووی کاتژمێری</span>
+                <div class="hourly-figure" id="calcHourlyPrice">$0.035 / hr</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="addCustomServerBtn">
+              <i data-lucide="plus-circle"></i>
+              <span data-i18n="calc.addBtn">زیادکردنی ئەم سێرڤەرە بۆ سەبەتە</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CLOUD ARCHITECTURE & FEATURES ===================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="features.tag">تەلارسازی کلاود</span>
+          <h2 class="section-title" data-i18n="features.title">بنەما سەرەکییەکانی کلاود کۆمپیوتینگ لە کوردکلاود</h2>
+          <p class="section-desc" data-i18n="features.desc">
+            دیزاینی ژێرخانەکەمان لەسەر بنەمای ستانداردە جیهانییەکانی کلاود دامەزراوە بۆ دڵنیابوون لە بەردەوامی و ئاسایش.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card glass-card">
+            <div class="feature-icon"><i data-lucide="trending-up"></i></div>
+            <h3 data-i18n="features.f1.title">گەشەکردنی خۆکار (Auto-Scaling)</h3>
+            <p data-i18n="features.f1.desc">
+              سەرچاوەکانی CPU و RAM بە شێوەیەکی خۆکار زیاد و کەم دەکەن بەپێی قەبارەی سەردانیکەران بەبێ وەستانی سێرڤەر.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon"><i data-lucide="git-branch"></i></div>
+            <h3 data-i18n="features.f2.title">دابەشکردنی بار (Load Balancing)</h3>
+            <p data-i18n="features.f2.desc">
+              دابەشکردنی زیرەکانەی هاتوچۆی بەکارهێنەران بەسەر چەندین گرێدا بۆ ڕێگریکردن لە قەرەباڵغی و دڵنیابوون لە خێرایی.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon"><i data-lucide="shield-alert"></i></div>
+            <h3 data-i18n="features.f3.title">پاراستنی DDoS و ئاسایشی Zero Trust</h3>
+            <p data-i18n="features.f3.desc">
+              فلتەرکردنی هێرشە ئەلیکترۆنییەکان لە ئاستی L3/L4/L7 لەگەڵ کۆدکردنی تەواوی زانیارییەکان و پشکنینی بەردەوام.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon"><i data-lucide="check-circle-2"></i></div>
+            <h3 data-i18n="features.f4.title">بەردەستبوونی بەرز (99.99% Uptime)</h3>
+            <p data-i18n="features.f4.desc">
+              سیستەمی هاوتەریب (Redundant Failover) گەرەنتی دەکات کە وێبسایتەکەت هەمیشە بەردەست بێت تەنانەت لە کاتی چاککردنەوەدا.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon"><i data-lucide="globe-2"></i></div>
+            <h3 data-i18n="features.f5.title">ناوەندەکانی داتای جیهانی</h3>
+            <p data-i18n="features.f5.desc">
+              بوونی سێرڤەر لە هەولێر، ئەورووپا و ئەمریکا لەگەڵ تۆڕی Anycast DNS بۆ کەمترین کاتی چاوەڕوانی لە هەموو جیهان.
+            </p>
+          </article>
+
+          <article class="feature-card glass-card">
+            <div class="feature-icon"><i data-lucide="database-zap"></i></div>
+            <h3 data-i18n="features.f6.title">هەڵگرتنی خێرای NVMe و پاشەکەوت</h3>
+            <p data-i18n="features.f6.desc">
+              خوێندنەوە و نووسینی خێرا بە تەکنەلۆژیای NVMe RAID-10 لەگەڵ وێنەگرتنی ڕۆژانەی خۆکار (Automated Snapshots).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DOMAIN PRICING TABLE ===================== -->
+    <section class="section" id="domains">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="domains.tag">نرخی دۆمەینەکان</span>
+          <h2 class="section-title" data-i18n="domains.title">نرخی تۆمارکردن، نوێکردنەوە و گواستنەوەی دۆمەین</h2>
+          <p class="section-desc" data-i18n="domains.desc">
+            نرخی شەفاف و ڕوون بۆ باوترین پاشگرە جیهانی و ناوخۆییەکان بەبێ تێچووی شاراوە.
+          </p>
+        </div>
+
+        <div class="domain-table-card glass-card">
+          <div class="table-controls">
+            <div class="filter-tabs" role="tablist">
+              <button type="button" class="filter-btn active" data-filter="all" data-i18n="domains.filterAll">هەمووی</button>
+              <button type="button" class="filter-btn" data-filter="popular" data-i18n="domains.filterPopular">باوترین</button>
+              <button type="button" class="filter-btn" data-filter="regional" data-i18n="domains.filterRegional">کوردی و ناوخۆیی</button>
+              <button type="button" class="filter-btn" data-filter="tech" data-i18n="domains.filterTech">تەکنەلۆژیا و ڕێکخراو</button>
+            </div>
+            <div class="table-search-box">
+              <i data-lucide="filter"></i>
+              <input type="text" id="tldFilterInput" placeholder="فلتەرکردنی پاشگر..." data-i18n-placeholder="domains.filterPlaceholder" dir="ltr" />
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="domain-table">
+              <thead>
+                <tr>
+                  <th data-i18n="domains.colTld">پاشگری دۆمەین</th>
+                  <th data-i18n="domains.colCategory">جۆر</th>
+                  <th data-i18n="domains.colRegister">تۆمارکردن (ساڵانە)</th>
+                  <th data-i18n="domains.colRenew">نوێکردنەوە</th>
+                  <th data-i18n="domains.colTransfer">گواستنەوە</th>
+                  <th data-i18n="domains.colAction">کردار</th>
+                </tr>
+              </thead>
+              <tbody id="domainTableBody">
+                <!-- Populated dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ & CONTACT SECTION ===================== -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="faq-contact-grid">
+          <!-- FAQ Column -->
+          <div class="faq-column">
+            <div class="section-header align-start">
+              <span class="section-tag" data-i18n="faq.tag">پرسیار و وەڵام</span>
+              <h2 class="section-title" data-i18n="faq.title">پرسیارە باوەکان</h2>
+            </div>
+
+            <div class="faq-list" id="faqList">
+              <div class="faq-item glass-card active">
+                <button type="button" class="faq-question" aria-expanded="true">
+                  <span data-i18n="faq.q1">جیاوازی نێوان Shared Hosting و Cloud VPS چییە؟</span>
+                  <i data-lucide="chevron-down" class="faq-chevron"></i>
+                </button>
+                <div class="faq-answer">
+                  <p data-i18n="faq.a1">
+                    لە هۆستینگی هاوبەشدا سەرچاوەکان لەگەڵ بەکارهێنەرانی تر هاوبەش دەکرێن، بەڵام لە Cloud VPS دا CPU و RAM بە تەواوی بۆ تۆ تەرخان دەکرێن و دەتوانیت بە خۆکار زیادیان بکەیت.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item glass-card">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span data-i18n="faq.q2">چۆن دەتوانم دۆمەینی .krd تۆمار بکەم؟</span>
+                  <i data-lucide="chevron-down" class="faq-chevron"></i>
+                </button>
+                <div class="faq-answer">
+                  <p data-i18n="faq.a2">
+                    لە بەشی گەڕان لە سەرەوەی پەڕەکە ناوی دۆمەینەکە بە پاشگری .krd بنووسە، دوای دڵنیابوون لە بەردەستبوونی، زیادی بکە بۆ سەبەتە و لە ماوەی چەند خولەکێکدا چالاک دەکرێت.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item glass-card">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span data-i18n="faq.q3">ئایا دەکرێت سەرچاوەکانی سێرڤەر لە داهاتوودا زیاد بکرێت؟</span>
+                  <i data-lucide="chevron-down" class="faq-chevron"></i>
+                </button>
+                <div class="faq-answer">
+                  <p data-i18n="faq.a3">
+                    بەڵێ، لە ڕێگەی تەکنەلۆژیای Auto-Scaling و Vertical Scaling دەتوانیت لە هەر کاتێکدا CPU، RAM و بیرگەی NVMe زیاد بکەیت بەبێ لەدەستدانی داتا.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item glass-card">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span data-i18n="faq.q4">سیستەمی DNS چۆن کاردەکات و چەند خێرایە؟</span>
+                  <i data-lucide="chevron-down" class="faq-chevron"></i>
+                </button>
+                <div class="faq-answer">
+                  <p data-i18n="faq.a4">
+                    ئێمە تۆڕی Anycast DNS بەکاردەهێنین کە لە نزیکترین ناوەندی داتاوە وەڵامی داواکارییەکان دەداتەوە، ئەمەش خێرایی کردنەوەی وێبسایت و سەقامگیری زیاد دەکات.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Column -->
+          <div class="contact-column" id="contact">
+            <div class="contact-card glass-card">
+              <div class="section-header align-start compact">
+                <span class="section-tag" data-i18n="contact.tag">پەیوەندی و پشتگیری</span>
+                <h2 class="section-title" data-i18n="contact.title">پەیوەندیمان پێوە بکە</h2>
+                <p class="section-desc" data-i18n="contact.desc">
+                  پرسیارێکت هەیە دەربارەی سێرڤەر یان دۆمەین؟ تیمەکەمان ٢٤/٧ ئامادەیە.
+                </p>
+              </div>
+
+              <form id="contactForm" class="contact-form" novalidate>
+                <div class="form-group">
+                  <label for="contactName" data-i18n="contact.nameLabel">ناوی تەواو</label>
+                  <input type="text" id="contactName" placeholder="ناوەکەت بنووسە..." data-i18n-placeholder="contact.namePlaceholder" required />
+                  <span class="field-error" id="errorName"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactEmail" data-i18n="contact.emailLabel">ئیمەیڵ</label>
+                  <input type="email" id="contactEmail" placeholder="name@example.com" dir="ltr" required />
+                  <span class="field-error" id="errorEmail"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactSubject" data-i18n="contact.subjectLabel">بابەت</label>
+                  <input type="text" id="contactSubject" placeholder="بۆ نموونە: پرسیار دەربارەی Cloud VPS" data-i18n-placeholder="contact.subjectPlaceholder" required />
+                  <span class="field-error" id="errorSubject"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="contactMessage" data-i18n="contact.messageLabel">نامەکەت</label>
+                  <textarea id="contactMessage" rows="4" placeholder="وردەکاری داواکارییەکەت بنووسە..." data-i18n-placeholder="contact.messagePlaceholder" required></textarea>
+                  <span class="field-error" id="errorMessage"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                  <i data-lucide="send"></i>
+                  <span data-i18n="contact.submitBtn">ناردنی نامە</span>
+                </button>
+
+                <div id="contactSuccess" class="form-success hidden" role="status">
+                  <i data-lucide="check-circle"></i>
+                  <span data-i18n="contact.successMsg">سوپاس! نامەکەت بە سەرکەوتوویی نێردرا. تیمی کوردکلاود بە زوویی وەڵامت دەداتەوە.</span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand">
+            <span class="brand-text">
+              <span class="brand-name" data-i18n="brand.name">کوردکلاود</span>
+              <span class="brand-sub">KurdCloud</span>
+            </span>
+          </a>
+          <p class="footer-summary" data-i18n="footer.summary">
+            کوردکلاود: سەکۆیەکی یەکگرتووی کلاود کۆمپیوتینگ بۆ خزمەتگوزارییەکانی میوانداریکردنی سێرڤەر و تۆمارکردنی دۆمەین.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4 data-i18n="footer.quickLinks">بەستەرە خێراکان</h4>
+          <ul>
+            <li><a href="#home" data-i18n="nav.home">سەرەکی</a></li>
+            <li><a href="#domains" data-i18n="nav.domains">دۆمەینەکان</a></li>
+            <li><a href="#pricing" data-i18n="nav.hosting">پاکێجەکانی هۆستینگ</a></li>
+            <li><a href="#calculator" data-i18n="nav.calculator">ژمێرەری سێرڤەر</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4 data-i18n="footer.resources">زانیاری و پشتگیری</h4>
+          <ul>
+            <li><a href="#features" data-i18n="nav.features">تایبەتمەندییەکان</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">پرسیارە باوەکان</a></li>
+            <li><a href="#contact" data-i18n="contact.tag">پەیوەندی و پشتگیری</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="academic-team-bar glass-card">
+        <div class="team-group">
+          <span class="team-label" data-i18n="footer.studentsLabel">قوتابییەکان:</span>
+          <div class="team-names">
+            <span class="team-pill">Bilal Maghdid</span>
+            <span class="team-pill">Sihad Ayub</span>
+            <span class="team-pill">Alnd Syad</span>
+          </div>
+        </div>
+        <div class="team-group">
+          <span class="team-label" data-i18n="footer.supervisorLabel">سەرپەرشتیار:</span>
+          <span class="team-pill supervisor-pill">Dr. Hersh</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="academic-credit" data-i18n="footer.academicCredit">
+          پڕۆژەی وانەی کلاود کۆمپیوتینگ — دیزاین و گەشەپێدانی بۆ ئەرکی زانکۆیی
+        </p>
+        <p class="copyright" data-i18n="footer.copyright">
+          © ٢٠٢٦ کوردکلاود (KurdCloud). هەموو مافەکان پارێزراون.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SLIDE-OVER CART DRAWER ===================== -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="cart-header">
+      <div class="cart-title-wrap">
+        <i data-lucide="shopping-cart"></i>
+        <h3 data-i18n="cart.title">سەبەتەی داواکاری</h3>
+      </div>
+      <button type="button" class="icon-btn" id="closeCartBtn" aria-label="Close Cart">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="cart-body" id="cartItemsContainer">
+      <!-- Cart items injected via JS -->
+    </div>
+
+    <div class="cart-footer" id="cartFooter">
+      <div class="cart-total-row">
+        <span data-i18n="cart.total">کۆی گشتی:</span>
+        <strong id="cartTotal">$0.00</strong>
+      </div>
+      <div class="cart-actions">
+        <button type="button" class="btn btn-primary btn-full" id="checkoutBtn">
+          <i data-lucide="credit-card"></i>
+          <span data-i18n="cart.checkout">تەواوکردنی داواکاری</span>
+        </button>
+        <button type="button" class="btn btn-outline btn-full" id="clearCartBtn" data-i18n="cart.clear">
+          بەتاڵکردنەوەی سەبەتە
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== CHECKOUT CONFIRMATION MODAL ===================== -->
+  <div class="modal-backdrop hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-card glass-card">
+      <div class="modal-success-icon">
+        <i data-lucide="check-circle-2"></i>
+      </div>
+      <h3 id="checkoutModalTitle" data-i18n="modal.title">داواکارییەکەت بە سەرکەوتوویی تۆمارکرا!</h3>
+      <p class="modal-desc" data-i18n="modal.desc">
+        ئەمە تاقیکردنەوەیەکی هاوشێوەکراوە بۆ پڕۆژەی زانکۆیی کلاود کۆمپیوتینگ. سەرچاوەکانت ئامادەن بۆ کارپێکردن.
+      </p>
+      <div class="modal-order-box" id="modalOrderSummary"></div>
+      <button type="button" class="btn btn-primary btn-full" id="closeModalBtn" data-i18n="modal.close">
+        داخستن و گەڕانەوە
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
